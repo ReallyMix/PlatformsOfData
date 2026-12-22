@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Поездки такси · team24_taxi_dashboard</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#122c38;--muted:#516875;--line:#dde5e6;--teal:#007b73;--gold:#ffbf3f;--paper:#fff;--track:#edf2f2}
+body{margin:0;color:var(--ink);background:#f3f6f6;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1170px,95vw);margin:25px auto} h1,h2,p{margin:0} h1{font-size:clamp(25px,3vw,34px);line-height:1.1;letter-spacing:-.04em} h2{font-size:18px;letter-spacing:-.024em;font-weight:650} header,.head,.controls,.tag,footer,.payment,.split{display:flex;align-items:center;gap:12px}
+header,footer,.split{justify-content:space-between}header,.controls,footer{flex-wrap:wrap}header{margin-bottom:20px}.tag{background:var(--gold);border-radius:11px;width:51px;height:51px;justify-content:center}.head p{font-size:13px;color:var(--muted);margin-top:5px}
+select,button{font:inherit;font-weight:500;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid #c7d4d7;border-radius:8px;min-height:40px;padding:8px 12px}select{max-width:100%}button:enabled:hover,select:hover{border-color:var(--teal)}button:disabled{opacity:.55;cursor:default}select.active{background:#e2f5ee;color:#006359;border-color:var(--teal)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.metrics,.row{display:grid;gap:16px;margin-bottom:16px}.metrics{grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;border-radius:16px;gap:0;padding:20px 0}.metrics div{padding:0 24px;min-width:0}.metrics div+div{border-left:1px solid #ffffff30}.metrics span{color:#c3d6dc;font-size:14px}.metrics b{display:block;font-size:clamp(24px,3vw,35px);line-height:1.25;letter-spacing:-.03em}.metrics div:nth-child(2) b{color:var(--gold)}.row{grid-template-columns:1.1fr 1fr}.row.last{grid-template-columns:2fr 3fr}
+article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 22px}.split span,.subtitle,footer{color:var(--muted);font-size:13px}.split{gap:4px;flex-wrap:wrap}.subtitle{margin-top:1px}
+#trend{display:block;width:100%;height:186px;margin-top:12px}#rank{display:grid;gap:14px;margin:21px 0 7px}.rankrow{display:grid;grid-template-columns:64px 1fr 86px;gap:10px;align-items:center;font-size:14px}.rankrow b{text-align:right;font-weight:550}.track,.fill{border-radius:4px;height:15px}.track{background:var(--track)}.fill{background:#67b4ae}.rankrow:first-child .fill{background:var(--teal)}
+.payment{justify-content:space-around;min-height:209px;gap:22px}.ring{width:clamp(116px,13vw,162px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.hole{width:72%;aspect-ratio:1;background:var(--paper);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:var(--muted)}.hole b{color:var(--ink);font-size:26px;line-height:1.1}.legend{flex:1;max-width:175px}.legend p{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;font-weight:550}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.legend small{display:block;color:var(--muted);margin:3px 0 0 17px}.legend div+div{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:11px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--line)}th{font-size:12px;line-height:1.25;color:var(--muted);font-weight:550}td{white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:4px}tbody tr:last-child td{border:0}tr.peak{background:#eaf7f4;color:#005d53;font-weight:550}.grid{stroke:var(--line);stroke-dasharray:3 4}.axis{fill:var(--muted)}footer{margin:0 2px 14px;gap:5px}footer span:last-child{font-family:ui-monospace,monospace;font-size:12px}
+@media(max-width:950px){.metrics div{padding:0 16px}.row.last{grid-template-columns:1fr 1.6fr}.payment{gap:14px}.legend p{font-size:13px}article{padding:16px}.rankrow{grid-template-columns:55px 1fr 78px;gap:5px}td,th{font-size:12px}.row.last{grid-template-columns:1fr 1.5fr}}
+@media(max-width:800px){.row,.row.last{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;row-gap:14px}.metrics div:nth-child(3){border:0} .payment{justify-content:flex-start;gap:10%;min-height:157px}.ring{width:132px}.legend{max-width:245px} .controls{gap:8px}article{padding:17px}td,th{font-size:14px}}
+@media(max-width:530px){.controls{display:grid;grid-template-columns:1fr 1fr;width:100%}select,button{font-size:14px;padding:7px;min-height:44px}.controls button{grid-column:span 2}.metrics span{font-size:12px}.metrics div{padding:0 10px}.metrics b{font-size:clamp(20px,5.4vw,25px)}footer span:last-child{font-size:10px}.row,.metrics{gap:12px;margin-bottom:12px}article{padding:13px}.payment{gap:6%}.ring{width:min(32vw,135px)}.hole b{font-size:23px}th,td{font-size:12px;padding:8px 2px}h2{font-size:16px}th span{display:none}.split>span{font-size:12px}.head p{font-size:12px}}
+@media(max-width:370px){article{padding:10px}.metrics{column-gap:0}.metrics span{font-size:11px}td,th{font-size:11px;padding:8px 1px}.legend p{font-size:12px}.tag{width:42px;height:42px}}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{width:100%;margin:0}.row,.row.last{grid-template-columns:1fr 1fr;gap:8px}.metrics{grid-template-columns:repeat(4,1fr)}article{break-inside:avoid;padding:12px}button{display:none}th,td{font-size:11px} @page{size:A4 landscape;margin:8mm}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="head"><div class="tag" aria-hidden="true"><svg width="35" height="28" viewBox="0 0 35 28" fill="#122c38"><path d="M1 4h7v7H1zm14 0h7v7h-7zM8 11h7v7H8zm14 0h7v7h-7zM1 18h7v7H1zm14 0h7v7h-7zm14 0h6v7h-6z"/></svg></div>
+<div><h1>Поездки такси</h1><p>Команда 24 &nbsp;·&nbsp; 3–7 ноября 2026 года</p></div></div>
+<div class="controls">
+<select id="district" aria-label="Район"><option value="">Все районы</option><option>Восток</option><option>Запад</option><option>Север</option><option>Центр</option><option>Юг</option></select>
+<select id="pay" aria-label="Способ оплаты"><option value="">Все способы оплаты</option><option>Карта</option><option>Наличные</option></select>
+<button id="reset" type="button">Сбросить</button>
+</div>
+</header>
+<noscript>Для расчёта показателей включите JavaScript в браузере.</noscript>
+<section class="metrics" aria-live="polite">
+<div><span>Поездки</span><b id="trips"></b></div>
+<div><span>Выручка</span><b id="fare"></b></div>
+<div><span>Средний чек</span><b id="avg"></b></div>
+<div><span>Средняя дистанция, км</span><b id="km"></b></div>
+</section>
+<div class="row">
+<article><div class="split"><h2>Выручка по дням</h2><span id="peak"></span></div>
+<svg id="trend" role="img" aria-label="Выручка по дням, точные значения в таблице"></svg></article>
+<article><div class="split"><h2>Выручка по районам</h2><span id="lead"></span></div><div id="rank"></div></article>
+</div>
+<div class="row last">
+<article><h2>Способы оплаты</h2><div class="payment">
+<div id="ring" class="ring" aria-hidden="true"><div class="hole"><b id="total"></b>Всего</div></div>
+<div id="legend" class="legend"></div></div></article>
+<article><div class="split"><h2>Итоги по дням</h2><span>Выделен день с наибольшей выручкой</span></div>
+<table aria-label="Итоги по дням"><thead><tr><th>Дата</th><th>Поездки</th><th>Выручка</th><th>Средний чек</th><th><span>В среднем, </span>км</th></tr></thead><tbody id="byday"></tbody></table>
+</article></div>
+<footer><span>Данные ДЗ №6 &nbsp;·&nbsp; 547 поездок из 564 &nbsp;·&nbsp; Валюта в журнале не указана</span><span>team24_taxi_dashboard</span></footer>
+</main>
+<script>
+"use strict";
+// День ноября, район, оплата, число поездок, выручка в сотых, дистанция в десятых км.
+const data=[[3, "Восток", "Карта", 17, 1069786, 2186], [3, "Восток", "Наличные", 6, 393724, 805], [3, "Запад", "Карта", 10, 559010, 1110], [3, "Запад", "Наличные", 5, 266832, 513], [3, "Север", "Карта", 12, 754916, 1517], [3, "Север", "Наличные", 4, 164921, 326], [3, "Центр", "Карта", 13, 790919, 1794], [3, "Центр", "Наличные", 3, 143671, 250], [3, "Юг", "Карта", 20, 1231142, 2636], [3, "Юг", "Наличные", 11, 911294, 1890], [4, "Восток", "Карта", 11, 523548, 987], [4, "Восток", "Наличные", 8, 547688, 1216], [4, "Запад", "Карта", 16, 968194, 1903], [4, "Запад", "Наличные", 12, 884523, 1975], [4, "Север", "Карта", 11, 672524, 1376], [4, "Север", "Наличные", 8, 607047, 1333], [4, "Центр", "Карта", 17, 962169, 2001], [4, "Центр", "Наличные", 5, 345905, 718], [4, "Юг", "Карта", 11, 628688, 1300], [4, "Юг", "Наличные", 9, 613414, 1292], [5, "Восток", "Карта", 16, 1038362, 2132], [5, "Восток", "Наличные", 8, 420802, 828], [5, "Запад", "Карта", 18, 1279328, 2659], [5, "Запад", "Наличные", 12, 662832, 1346], [5, "Север", "Карта", 15, 901567, 1923], [5, "Север", "Наличные", 5, 339131, 729], [5, "Центр", "Карта", 10, 486351, 935], [5, "Центр", "Наличные", 9, 631133, 1333], [5, "Юг", "Карта", 24, 1427253, 2946], [5, "Юг", "Наличные", 6, 463926, 1024], [6, "Восток", "Карта", 16, 992989, 2140], [6, "Восток", "Наличные", 8, 506611, 1067], [6, "Запад", "Карта", 12, 657363, 1344], [6, "Запад", "Наличные", 10, 666186, 1384], [6, "Север", "Карта", 18, 1022058, 1982], [6, "Север", "Наличные", 8, 626018, 1385], [6, "Центр", "Карта", 15, 862241, 1763], [6, "Центр", "Наличные", 7, 445642, 923], [6, "Юг", "Карта", 11, 621564, 1254], [6, "Юг", "Наличные", 7, 429321, 906], [7, "Восток", "Карта", 11, 724962, 1497], [7, "Восток", "Наличные", 6, 416604, 857], [7, "Запад", "Карта", 15, 903220, 1871], [7, "Запад", "Наличные", 5, 320498, 615], [7, "Север", "Карта", 17, 1157420, 2424], [7, "Север", "Наличные", 4, 296831, 591], [7, "Центр", "Карта", 18, 1167510, 2402], [7, "Центр", "Наличные", 7, 375905, 771], [7, "Юг", "Карта", 14, 866599, 1825], [7, "Юг", "Наличные", 6, 297569, 535]];
+const el=id=>document.getElementById(id);
+const fmt=(n,d=2)=>n.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+const whole=n=>fmt(n,0);
+const amount=(sum,count=1)=>fmt(Math.floor((2*sum+count)/(2*count))/100);
+const dist=(km,count)=>amount(km*10,count);
+const date=d=>String(d).padStart(2,"0")+".11";
+function sum(rows){
+  return rows.reduce((a,t)=>({n:a.n+t[3],fare:a.fare+t[4],km:a.km+t[5]}),{n:0,fare:0,km:0});
+}
+function group(rows,k){
+  return Array.from(new Set(rows.map(t=>t[k])),v=>({name:v,...sum(rows.filter(t=>t[k]===v))}));
+}
+const district=el("district"),pay=el("pay"),chart=el("trend");
+function plot(days){
+  const w=chart.clientWidth,h=chart.clientHeight;
+  const max=Math.max(...days.map(t=>t.fare))/100,min=Math.min(...days.map(t=>t.fare))/100;
+  const step=Math.max(500,Math.ceil((max-min)/1500)*500);
+  const low=Math.max(0,Math.floor(min/step)*step-(min%step<0.08*step?step:0));
+  const high=Math.ceil(max/step)*step;
+  const x=i=>(w>430?96:81)+i*(w-(w>430?136:111))/(days.length-1),y=t=>27+(high-t)*126/(high-low);
+  let draw="";
+  for(let n=low;n<=high;n+=step){
+    draw+='<path class="grid" d="M56 '+y(n)+'H'+(w-10)+'"/><text class="axis" x="51" y="'+(y(n)+4)+'" text-anchor="end">'+fmt(n/1000,n%1000?1:0)+' тыс.</text>';
+  }
+  const p=days.map((d,i)=>[x(i),y(d.fare/100)]),line=p.map(([a,b],i)=>(i?"L":"M")+a+" "+b).join(" ");
+  draw+='<path d="'+line+'" stroke="var(--teal)" fill="none" stroke-width="2.8" stroke-linejoin="round"/>';
+  days.forEach((v,i)=>{
+    const [a,b]=p[i],hi=v.fare===Math.round(max*100);
+    draw+='<circle cx="'+a+'" cy="'+b+'" r="'+(hi?6:4)+'" fill="'+(hi?"var(--gold)":"var(--paper)")+'" stroke="var(--teal)" stroke-width="2"><title>'+date(v.name)+' · '+amount(v.fare)+'</title></circle>';
+    draw+='<text x="'+a+'" y="179" text-anchor="middle" class="axis">'+date(v.name)+'</text>';
+    if(hi||w>430){
+      draw+='<text x="'+a+'" y="'+(b-13)+'" text-anchor="middle" style="font-weight:'+(hi?700:500)+';fill:var(--ink)">'+(hi&&w>430?amount(v.fare):whole(v.fare/100))+'</text>';
+    }
+  });
+  chart.innerHTML='<g font-size="'+(w>430?12:11)+'">'+draw+'</g>';
+}
+function update(){
+  [district,pay].forEach(t=>t.classList.toggle("active",Boolean(t.value)));
+  el("reset").disabled=!district.value&&!pay.value;
+  const rows=data.filter(t=>(!district.value||district.value===t[1])&&(!pay.value||pay.value===t[2]));
+  const {n,fare,km}=sum(rows),days=group(rows,0).sort((a,b)=>a.name-b.name),areas=group(rows,1).sort((a,b)=>b.fare-a.fare);
+  const top=days.reduce((a,b)=>a.fare>b.fare?a:b);
+  el("trips").textContent=el("total").textContent=n;el("fare").textContent=amount(fare);
+  el("avg").textContent=amount(fare,n);el("km").textContent=dist(km,n);
+  el("peak").textContent="Максимум "+top.name+" ноября";plot(days);
+  el("lead").textContent=areas.length>1?"Лидер — "+areas[0].name:"Выбран один район";
+  el("rank").innerHTML=areas.map(a=>'<div class="rankrow"><span>'+a.name+'</span><div class="track"><div class="fill" style="width:'+100*a.fare/areas[0].fare+'%"></div></div><b>'+amount(a.fare)+'</b></div>').join("");
+  const card=sum(rows.filter(t=>t[2]==="Карта")).n;
+  el("ring").style.background='conic-gradient(var(--teal) 0% '+100*card/n+'%,var(--gold) '+100*card/n+'% 100%)';
+  el("legend").innerHTML=[["Карта",card,"teal"],["Наличные",n-card,"gold"]].map(([label,count,color])=>'<div><p><span><i style="background:var(--'+color+')"></i>'+label+'</span><b>'+fmt(count*100/n,1)+'%</b></p><small>'+count+' из '+n+'</small></div>').join("");
+  el("byday").innerHTML=days.map(v=>'<tr class="'+(v===top?"peak":"")+'"><td>'+date(v.name)+'</td><td>'+v.n+'</td><td>'+amount(v.fare)+'</td><td>'+amount(v.fare,v.n)+'</td><td>'+dist(v.km,v.n)+'</td></tr>').join("");
+}
+district.onchange=pay.onchange=update;
+el("reset").onclick=()=>{district.value=pay.value="";update()};
+new ResizeObserver(update).observe(chart);update();
+</script>
+</body></html>
