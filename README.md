@@ -22,7 +22,7 @@
 | 4 | [`homework4/`](homework4/) | Apache Spark под управлением YARN |
 | 5 | [`homework5/`](homework5/) | Обработка данных в Spark на YARN |
 | 6 | [`homework6/`](homework6/) | Apache Cloudberry |
-| 7 | [`homework6/`](homework7/) | визуализация поездок такси в Apache Superset |
+| 7 | [`homework7/`](homework7/) | визуализация поездок такси в Apache Superset |
 
 
 
